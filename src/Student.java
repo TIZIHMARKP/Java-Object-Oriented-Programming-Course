@@ -49,8 +49,11 @@ public class Student {
     public static void main(String[] args){
         Student mark = new Student("Tizih", 25, "23 Bambili Bamenda Cameroon");
         System.out.println(mark.toString());
-    }
 
+        System.out.println(mark.getName());
+        System.out.println(mark.getAge());
+        System.out.println(mark.getAddress());
+    }
 
 
 }
