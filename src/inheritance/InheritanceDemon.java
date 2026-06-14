@@ -12,7 +12,9 @@ public class InheritanceDemon {
         mountainBike.applyBrake(1);
         System.out.println("Bike speed after applying break is: " + mountainBike.speed);
 
-
+        // calling the method speedUp
+        mountainBike.speedUp(3);
+        System.out.println("Bike speed after adding speed is: " + mountainBike.speed);
 
     }
 }
