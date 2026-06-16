@@ -14,6 +14,8 @@ Classes are blueprints for creating objects. Objects are instances of classes th
 
 Inheritance allows a class to acquire properties from another class using the 'extends' keyword. The 'protected' access modifier allows members to be accessed within the same package and by subclasses. Method overriding lets subclasses provide specific implementations of parent class methods.
 
+![Inheritance](screenshots/inheritanceDemo.png)
+
 ### 3. Encapsulation
 
 Encapsulation bundles data and methods together while hiding internal details. Private variables with public getter and setter methods protect data and allow validation. The 'this' keyword refers to the current object instance.
@@ -27,8 +29,8 @@ Abstract classes cannot be instantiated and serve as blueprints. They can contai
 Interfaces define contracts that implementing classes must follow. All interface methods are abstract by default. Classes use the 'implements' keyword and can implement multiple interfaces. The '@Override' annotation indicates a method is being overridden.
 
 ### 6. ATM Project
-
-[Screenshot: ATM Login Screen]
+ATMProject.png
+![ATM Login Screen](screenshots/ATMProject.png)
 
 The ATM project simulates a real banking system with user authentication, balance inquiry, withdrawals, and deposits.
 
@@ -43,17 +45,14 @@ Key Features:
 - Switch statements control menu navigation
 - Balance validation prevents negative balances
 
-[Screenshot: Account Selection Menu]
 
 Business Logic Methods:
 - calcCheckingWithdraw / calcSavingWithdraw: Subtract amounts
 - calcCheckingDeposit / calcSavingDeposit: Add amounts
 
-[Screenshot: Withdrawal Screen]
 
 ### 7. Calculator Project
 
-[Screenshot: Calculator Input Example]
 
 The calculator project processes mathematical expressions using interfaces and polymorphism.
 
@@ -71,7 +70,6 @@ How It Works:
 5. While loop processes remaining numbers with corresponding operations
 6. Polymorphism allows the same getResult() call to perform different math operations
 
-[Screenshot: Calculator Result Display]
 
 String Splitting Patterns:
 - split("[-+*/]"): Splits on mathematical operators
@@ -124,3 +122,6 @@ Calculator Project: Expression evaluator demonstrating interface-based design an
 ## Conclusion
 
 This course provided practical, hands-on experience with Java OOP concepts through real-world projects. The skills learned are fundamental to professional Java development and serve as a foundation for more advanced topics.
+
+---
+Tizih Mark, June 2026
