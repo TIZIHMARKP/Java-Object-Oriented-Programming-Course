@@ -1,6 +1,6 @@
 package project_ATM;
 
-import java.io.IOException;
+import java.io.IOException;  // to allow handling input/output errors
 
 public class ATM extends OptionMenu {
 
