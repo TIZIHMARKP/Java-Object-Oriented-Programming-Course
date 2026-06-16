@@ -10,9 +10,10 @@ public class ReadInput {
 
         System.out.println("Input expression (for eg: 4*3/2");
 
+        // nextLine() waits for user to press Enter and returns the typed line
         String inputLine = scanner.nextLine();
 
-        scanner.close();
+        scanner.close();    // Closing scanner to free system resources
         return inputLine;
     }
 }
