@@ -3,39 +3,44 @@ package project_ATM;
 
 import java.io.IOException;
 import java.text.DecimalFormat;
-import java.util.HashMap;
+import java.util.HashMap;       // HashMap is used to store key-value pairs (just like a dictionary in python)
 import java.util.Scanner;
 
 public class OptionMenu extends Account {
     Scanner menuInput = new Scanner(System.in);
     DecimalFormat moneyFormat = new DecimalFormat("'$'###,##0.00");
 
+    // HashMap stores customerNumber as KEY and pinNumber as VALUE
+    // <Integer, Integer> means both key & value are integers
     HashMap<Integer, Integer> data = new HashMap<Integer, Integer>();
 
     public void getLogin() throws IOException{
         int x = 1;
         do{
             try {
-                // customer AccountNumber & PIN number
-                data.put(952141, 191904);
+                // Hardcoded customer AccountNumber & PIN number (like a database)
+                data.put(952141, 191904);    // put() adds a key-value pair
                 data.put(989947, 71976);
 
                 System.out.println("Welcome to the ATM Project");
                 System.out.println("Enter your customer Number");
-                setCustomerNumber(menuInput.nextInt());
+                setCustomerNumber(menuInput.nextInt());          // Storing entered customer number
 
                 System.out.println("Enter your PIN Number: ");
                 setPinNumber(menuInput.nextInt());
             } catch (Exception e){
                 System.out.println("\n" + "Invalid Character(s). Only Numbers." + "\n");
-                x = 2;
+                x = 2;                // exiting loop by making the condition false
             }
 
-            int cn = getCustomerNumber();
-            int pn = getPinNumber();
+            int cn = getCustomerNumber();  // Getting the entered customer No
+            int pn = getPinNumber();       // Getting the entered customer PIN
 
+            // checking if customer number exists AND PIN matches
+            // data.containsKey() checks if key exists in HashMap
+            // data.get() retrieves the value (PIN) for that key
             if(data.containsKey(cn) && data.get(cn) == pn){
-                getAccountType();
+                getAccountType();                  // successful login showing account options
             } else {
                 System.out.println("\n" + "Wrong Customer Number or Pin Number" + "\n");
             }
@@ -65,7 +70,7 @@ public class OptionMenu extends Account {
 
             default:
                 System.out.println("\n" + "Invalid Choice." + "\n");
-                getAccountType();
+                getAccountType();    // recursive call to ask again
         }
     }
 
@@ -81,17 +86,18 @@ public class OptionMenu extends Account {
 
         switch (selection){
             case 1:
+                // getCheckingBalance() comes from Account class (inherited)
                 System.out.println("Checking Account Balance: " + moneyFormat.format(getCheckingBalance()));
-                getAccountType();
+                getAccountType();    // returning to account selection menu
                 break;
 
             case 2:
-                getCheckingWithdrawInput();
+                getCheckingWithdrawInput();  // Method from Account class
                 getAccountType();
                 break;
 
             case 3:
-                getCheckingDepositInput();
+                getCheckingDepositInput();  // Method from Account class
                 getAccountType();
                 break;
 
@@ -101,7 +107,7 @@ public class OptionMenu extends Account {
 
             default:
                 System.out.println("\n" + "Invalid Choice." + "\n");
-                getChecking();
+                getChecking();     // Recursive call to try again
         }
     }
 
