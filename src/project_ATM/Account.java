@@ -1,6 +1,6 @@
 package project_ATM;
 
-import java.text.DecimalFormat;
+import java.text.DecimalFormat;  // to help format numbers as currencry (e.g $1,000.00)
 import java.util.Scanner;
 
 public class Account {
@@ -11,13 +11,16 @@ public class Account {
     private  double savingBalance = 0;
 
     Scanner input = new Scanner(System.in);
+    // displaying money nicely using DecimalFormat
     DecimalFormat moneyFormat = new DecimalFormat("'$'###,##0.00");
 
+    // SETTER methods, to allow other classes to set (change) private variables
     public int setCustomerNumber(int customerNumber){
         this.customerNumber = customerNumber;
         return customerNumber;
     }
 
+    // GETTER methods, to allow other classes to read private variables
     public int getCustomerNumber(){
         return customerNumber;
     }
@@ -39,9 +42,10 @@ public class Account {
         return savingBalance;
     }
 
-    // Business functions of account class
+    // ======  BUSINESS LOGIC METHODS ========
+    // These methods perform calculations on the accounts
     public double calcCheckingWithdraw(double amount){
-        checkingBalance = (checkingBalance - amount);
+        checkingBalance = (checkingBalance - amount); // subtracting amount from the balance
         return checkingBalance;
     }
 
@@ -60,11 +64,15 @@ public class Account {
         return savingBalance;
     }
 
+    // ========= USER INTERACTION METHODS ===========
+    // These methods handle the conversation with the user
     public void getCheckingWithdrawInput(){
+        // displaying current balance
         System.out.println("Checking Account Balance: " + moneyFormat.format(checkingBalance));
         System.out.println("Amount you want to withdraw from Checking Account: ");
-        double amount = input.nextDouble();
+        double amount = input.nextDouble();  // reading the amount user wants to withdraw
 
+        // checking if user has enough money
         if((checkingBalance - amount ) >= 0){
             calcCheckingWithdraw(amount);
             System.out.println("New Checking Account Balance: " + moneyFormat.format((checkingBalance)));
